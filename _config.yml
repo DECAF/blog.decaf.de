@@ -9,15 +9,23 @@ paginate: 10
 paginate_path: "/page/:num/"
 url: https://blog.decaf.de
 
-# Optional plugins
-# https://help.github.com/articles/configuring-jekyll-plugins/#optional-plugins
+# Plugins (installed via Gemfile)
 plugins:
+- jekyll-paginate
 - jekyll-redirect-from
 - jekyll-seo-tag
 - jekyll-sitemap
 - jekyll-avatar
 - jemoji
 - jekyll-mentions
+
+# Markdown
+# Formerly set implicitly by the github-pages gem.
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
 
 # SEO
 # https://github.com/jekyll/jekyll-seo-tag
@@ -46,5 +54,7 @@ exclude:
 - LICENSE
 - README.md
 - SETUP.md
+- Dockerfile
+- docker-compose.yml
 - scripts
 - CNAME
