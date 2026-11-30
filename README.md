@@ -5,7 +5,7 @@
 
 ## How to set up and run Jekyll on your machine
 
-__For setup instructions, see [SETUP.md](SETUP.md)!__
+__For setup instructions, see [SETUP.md](SETUP.md)!__ The quickest way is `docker compose up --build`, then open <http://localhost:4000>.
 
 Start your blog with:
 
