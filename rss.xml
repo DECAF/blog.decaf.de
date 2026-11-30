@@ -20,7 +20,7 @@ permalink: /rss/
 
   {% for post in site.posts limit: 10 %}
 
-    {% assign author = site.data.authors | where: "id", post.author | first %}
+    {% assign author = site.data.authors[post.author] %}
     {% capture author_uri %}/author/{{ author.name | slugify }}/{% endcapture %}
     {% assign image_directory = "/content/images/" %}
     {% assign image_directory_absolute = "/content/images/" | absolute_url %}

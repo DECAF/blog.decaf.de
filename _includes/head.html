@@ -1,28 +1,26 @@
-{%- if page.title -%}
-  {%- capture pageTitle -%}{{ page.title | escape }} / {{ site.title | escape }}{%- endcapture -%}
-{%- else -%}
-  {%- capture pageTitle -%}{{ site.title | escape }}{%- endcapture -%}
-{%- endif -%}
-
-{%- if paginator.previous_page -%}
-  {%- assign pageTitle = pageTitle | append: " - Page " | append: paginator.page -%}
-{%- endif -%}
-
-{%- assign pageDescription = page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape -%}
 {%- assign pageKeyWords = page.keywords | default: site.keywords | strip_html | normalize_whitespace | escape -%}
-{%- assign pageImage = page.image | default: "/icons/decaf.en.jpg" | absolute_url -%}
-{%- assign pageUrl = page.url | absolute_url -%}
 
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-    <title>{{ pageTitle }}</title>
-
-    <meta name="description" content="{{ pageDescription }}">
-    <meta name="keywords" content="{{ pageKeyWords }}">
-    <meta name="google-site-verification" content="wSSLPRblYad8_BXV2Je8yG2G-W0dOL764SMMfLINnEg">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {%- comment -%}
+      Title, description, canonical URL, Open Graph, Twitter Card and JSON-LD
+      come from jekyll-seo-tag. It only knows about page.image, so pages
+      without an image get the DECAF default image as a fallback.
+    {%- endcomment -%}
+    {%- capture seoTags -%}{% seo %}{%- endcapture -%}
+    {%- if seoTags contains 'property="og:image"' -%}
+    {{ seoTags }}
+    {%- else -%}
+    {{ seoTags | replace: 'name="twitter:card" content="summary"', 'name="twitter:card" content="summary_large_image"' }}
+    <meta property="og:image" content="{{ '/icons/decaf.en.jpg' | absolute_url }}">
+    <meta name="twitter:image" content="{{ '/icons/decaf.en.jpg' | absolute_url }}">
+    {%- endif %}
+
+    <meta name="keywords" content="{{ pageKeyWords }}">
 
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
@@ -37,34 +35,6 @@
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-config" content="{{ 'icons/browserconfig.xml' | relative_url }}">
     <meta name="theme-color" content="#ffffff">
-
-    <meta property="og:site_name" content="{{ pageTitle }}">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ pageTitle }}">
-    <meta property="og:description" content="{{ pageDescription }}">
-    <meta property="og:url" content="{{ pageUrl }}">
-    <meta property="og:image" content="{{ pageImage }}">
-    <meta property="og:locale" content="en_US">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@_DECAF">
-    <meta name="twitter:title" content="{{ pageTitle }}">
-    <meta name="twitter:description" content="{{ pageDescription }}">
-    <meta name="twitter:image" content="{{ pageImage }}">
-
-    <script type="application/ld+json">
-    [
-        {
-            "@context": "http://schema.org",
-            "@type": "WebSite",
-            "name": "{{ pageTitle }}",
-            "publisher": "DECAF",
-            "url": "{{ pageUrl }}",
-            "description": "{{ pageDescription }}",
-            "image": "{{ pageImage }}"
-        }
-    ]
-    </script>
 
     <script>
         !function (e, t, n, a, c, l, m, o, d, f, h, i) { c[l] && (d = e.createElement(t), d[n] = c[l], e[a]("head")[0].appendChild(d), e.documentElement.className += " wf-cached"), function s() { for (d = e[a](t), f = "", h = 0; h < d.length; h++)i = d[h][n], i.match(m) && (f += i); f && (c[l] = "/**/" + f), setTimeout(s, o += o) }() }(document, "style", "innerHTML", "getElementsByTagName", localStorage, "tk", /^@font|^\.tk-/, 100);
