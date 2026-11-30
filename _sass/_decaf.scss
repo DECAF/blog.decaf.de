@@ -1,6 +1,6 @@
 /* DECAF styles */
 
-/* use alwyn font instead of open sans */
+/* use Hanken Grotesk (self-hosted, see _fonts.scss) */
 
 body,
 .main-header,
@@ -12,7 +12,7 @@ h4, h5, h6,
 .post-meta,
 .pagination,
 .site-footer {
-    font-family: "alwyn-new-rounded-web", sans-serif;
+    font-family: "Hanken Grotesk", "Hanken Grotesk", sans-serif;
 }
 
 h1, h2, h3,
@@ -57,7 +57,7 @@ kbd,
     color: #111 !important; /* Overides `.nav a:link, .nav a:visited` colour */
     text-align: center;
     font-size: 12px;
-    font-family: "Open Sans", sans-serif;
+    font-family: "Hanken Grotesk", sans-serif;
     text-transform: uppercase;
     text-decoration: none;
     line-height: 35px;
@@ -834,7 +834,7 @@ body .nav a.subscribe-button {
     color: #fff !important; /* Overides `.nav a:link, .nav a:visited` colour */
     text-align: center;
     font-size: 2rem;
-    font-family: "Open Sans", sans-serif;
+    font-family: "Hanken Grotesk", sans-serif;
     text-transform: uppercase;
     text-decoration: none;
     line-height: 60px;
