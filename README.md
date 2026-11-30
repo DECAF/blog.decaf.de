@@ -52,7 +52,9 @@ Front matter details:
 
 ## How to publish
 
-Just commit and push. Wait ~1 min and see it live! `\o/`
+Just commit and push to `main`. A GitHub Actions workflow ([pages.yml](.github/workflows/pages.yml)) builds the site with Jekyll 4 and deploys it to GitHub Pages. Wait ~1–2 min and see it live! `\o/`
+
+Pull requests only run the build to verify that the site still compiles.
 
 
 ## What else?
