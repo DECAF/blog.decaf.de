@@ -46,11 +46,6 @@ collections:
     permalink: /author/:name/
     layout: "page"
 
-# Assets
-# https://jekyllrb.com/docs/assets/
-sass:
-  style: compressed
-
 # Exclude directories and/or files from the conversion.
 # https://jekyllrb.com/docs/configuration/
 exclude:

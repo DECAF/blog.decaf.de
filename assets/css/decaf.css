@@ -421,7 +421,7 @@ body.twitter-template .post-content p {
     margin: 1.2em auto;
     padding: 0;
     text-decoration: none;
-    //outline: 1px solid rgba(255, 255, 255, 0.5) !important;
+    /* outline: 1px solid rgba(255, 255, 255, 0.5) !important; */
     /* Centers an image by (1) pushing its left edge to the
    center of its container and (2) shifting the entire image
    in the opposite direction by half its own width.
@@ -897,12 +897,12 @@ body .nav a.subscribe-button:hover {
 .post-list__list-item {
   display: block;
   margin: 0;
+}
 
-  & + & {
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: #EBF2F6 1px solid;
-  }
+.post-list__list-item + .post-list__list-item {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: #EBF2F6 1px solid;
 }
 
 .post-list__item {
@@ -914,27 +914,27 @@ body .nav a.subscribe-button:hover {
 
 .post-list__item-title {
   font-size: 2.4rem;
+}
 
-  a {
-    text-decoration: none;
-  }
+.post-list__item-title a {
+  text-decoration: none;
 }
 
 .post-list__item-meta {
   color: #8E9BA3;
   font-size: 1.6rem;
   line-height: 2.2rem;
+}
 
-  a {
-    color: #8E9BA3;
-    text-decoration: none;
+.post-list__item-meta a {
+  color: #8E9BA3;
+  text-decoration: none;
+}
 
-    &:hover,
-    &:focus {
-      color: #8E9BA3;
-      text-decoration: underline;
-    }
-  }
+.post-list__item-meta a:hover,
+.post-list__item-meta a:focus {
+  color: #8E9BA3;
+  text-decoration: underline;
 }
 
 .post-content .post-list__item-thumb {
@@ -970,35 +970,29 @@ body .nav a.subscribe-button:hover {
 
 .author-list__item {
   margin-bottom: 20px;
+}
 
-  &:not(:last-child) {
-    .author-profile {
-      &::after {
-        display: none; // remove deco dot
-      }
-    }
-  }
+/* remove deco dot */
+.author-list__item:not(:last-child) .author-profile::after {
+  display: none;
 }
 
 
 
-.author-template {
+.author-template .author-profile {
+  margin-bottom: 60px;
+}
 
-  .author-profile {
-    margin-bottom: 60px;
-  }
-
-  .post {
-    padding-bottom: 0;
-    border-bottom: none;
-  }
+.author-template .post {
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 
 
 
-.pagination {
-  @media only screen and (max-width: 500px) {
+@media only screen and (max-width: 500px) {
+  .pagination {
     margin: 0 16px 40px 16px;
     width: auto;
   }
@@ -1009,12 +1003,15 @@ body .nav a.subscribe-button:hover {
   width: 80%;
   max-width: 710px;
   margin: 0 auto 80px auto;
+}
 
-  &::after {
-    display: none; // remove deco dot
-  }
+/* remove deco dot */
+.extra-pagination::after {
+  display: none;
+}
 
-  @media only screen and (max-width: 500px) {
+@media only screen and (max-width: 500px) {
+  .extra-pagination {
     margin: -20px auto 60px auto;
     width: auto;
   }
@@ -1023,69 +1020,75 @@ body .nav a.subscribe-button:hover {
 
 
 
-.page-template,
-.featured-template {
+.page-template .post.page,
+.featured-template .post.page {
+  margin-top: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
 
-  .post.page {
-    margin-top: 0;
-    border-bottom: none;
-    padding-bottom: 0;
+/* remove deco dot */
+.page-template .post.page::after,
+.featured-template .post.page::after {
+  display: none;
+}
 
-    &::after {
-      display: none; // remove deco dot
-    }
+.page-template .post.page .post-header,
+.featured-template .post.page .post-header {
+  margin-bottom: 3.4rem;
+}
 
-    .post-header {
-      margin-bottom: 3.4rem;
-
-      @media only screen and (max-width: 500px) {
-        margin-bottom: 2rem;
-      }
-    }
-
-    .post-title {
-      margin-bottom: 0;
-    }
+@media only screen and (max-width: 500px) {
+  .page-template .post.page .post-header,
+  .featured-template .post.page .post-header {
+    margin-bottom: 2rem;
   }
+}
+
+.page-template .post.page .post-title,
+.featured-template .post.page .post-title {
+  margin-bottom: 0;
 }
 
 
 body blockquote.twitter-tweet {
   font-size: 2rem;
   padding-bottom: 1em;
+}
 
-  > p {
-    font-size: 1.2em;
-    margin: 0.5em 0 !important;
-  }
+body blockquote.twitter-tweet > p {
+  font-size: 1.2em;
+  margin: 0.5em 0 !important;
 }
 
 
-// lazy loaded image placeholders
-body .post-content,
-body .post-excerpt {
-  iframe[data-lazy-src]:not(.lazyloaded),
-  img[data-lazy-src]:not(.lazyloaded) {
-    background: rgba(255, 255, 255, 0.3);
-    color: transparent;
-    outline: 0;
-    min-height: 200px;
-    position: relative;
-    display: flex;
-    justify-content: center;
+/* lazy loaded image placeholders */
+body .post-content iframe[data-lazy-src]:not(.lazyloaded),
+body .post-content img[data-lazy-src]:not(.lazyloaded),
+body .post-excerpt iframe[data-lazy-src]:not(.lazyloaded),
+body .post-excerpt img[data-lazy-src]:not(.lazyloaded) {
+  background: rgba(255, 255, 255, 0.3);
+  color: transparent;
+  outline: 0;
+  min-height: 200px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
 
-    &::after {
-      content: attr(alt);
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: rgba(0, 0, 0, 0.2);
-      font-size: 2rem;
-    }
-  }
+body .post-content iframe[data-lazy-src]:not(.lazyloaded)::after,
+body .post-content img[data-lazy-src]:not(.lazyloaded)::after,
+body .post-excerpt iframe[data-lazy-src]:not(.lazyloaded)::after,
+body .post-excerpt img[data-lazy-src]:not(.lazyloaded)::after {
+  content: attr(alt);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgba(0, 0, 0, 0.2);
+  font-size: 2rem;
 }
