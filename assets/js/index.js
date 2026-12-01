@@ -24,10 +24,5 @@
                 document.body.classList.toggle("nav-closed");
             });
         });
-
-        // init lazy sizes
-        document.querySelectorAll("[data-lazy-src]").forEach(function (element) {
-            element.classList.add("lazyload");
-        });
     });
 })();

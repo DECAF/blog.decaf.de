@@ -17,11 +17,6 @@
     "iframe[src*='youtube.com']",
     "iframe[src*='youtube-nocookie.com']",
     "iframe[src*='kickstarter.com'][src*='video.html']",
-    // MOD: add data-lazy-src selectors
-    "iframe[data-lazy-src*='player.vimeo.com']",
-    "iframe[data-lazy-src*='youtube.com']",
-    "iframe[data-lazy-src*='youtube-nocookie.com']",
-    "iframe[data-lazy-src*='kickstarter.com'][src*='video.html']",
     "object",
     "embed"
   ].join(",");
