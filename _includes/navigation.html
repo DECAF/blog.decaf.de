@@ -1,12 +1,12 @@
-<div class="nav">
-  <a href="#" class="nav-close">
+<nav class="nav" id="nav" aria-label="Main navigation">
+  <a href="#nav" class="nav-close" role="button" aria-controls="nav">
     <span class="hidden">Close</span>
   </a>
   <ul>
-    <li class="nav-home{% if page.url == '/' %} nav-current{% endif %}" role="presentation"><a href="{%- link index.html -%}">Home</a></li>
-    <li class="nav-about{% if page.url == '/about/' %} nav-current{% endif %}" role="presentation"><a href="{%- link about.html -%}">About</a></li>
-    <li class="nav-archives{% if page.url == '/archives/' %} nav-current{% endif %}" role="presentation"><a href="{%- link archives.html -%}">Archives</a></li>
-    <li class="nav-featured{% if page.url == '/featured/' %} nav-current{% endif %}" role="presentation"><a href="{%- link featured.html -%}">Featured</a></li>
+    <li class="nav-home{% if page.url == '/' %} nav-current{% endif %}"><a href="{%- link index.html -%}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+    <li class="nav-about{% if page.url == '/about/' %} nav-current{% endif %}"><a href="{%- link about.html -%}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+    <li class="nav-archives{% if page.url == '/archives/' %} nav-current{% endif %}"><a href="{%- link archives.html -%}"{% if page.url == '/archives/' %} aria-current="page"{% endif %}>Archives</a></li>
+    <li class="nav-featured{% if page.url == '/featured/' %} nav-current{% endif %}"><a href="{%- link featured.html -%}"{% if page.url == '/featured/' %} aria-current="page"{% endif %}>Featured</a></li>
   </ul>
   <a class="subscribe-button icon-feed" href="{%- link rss.xml -%}">Subscribe</a>
-</div>
+</nav>

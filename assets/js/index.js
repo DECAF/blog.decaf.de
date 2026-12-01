@@ -22,6 +22,11 @@
                 event.preventDefault();
                 document.body.classList.toggle("nav-opened");
                 document.body.classList.toggle("nav-closed");
+
+                var expanded = document.body.classList.contains("nav-opened");
+                document.querySelectorAll(".menu-button").forEach(function (button) {
+                    button.setAttribute("aria-expanded", expanded);
+                });
             });
         });
     });

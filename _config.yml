@@ -51,10 +51,8 @@ collections:
 exclude:
 - Gemfile
 - Gemfile.lock
-- LICENSE
 - README.md
 - SETUP.md
 - Dockerfile
 - docker-compose.yml
-- scripts
 - CNAME
