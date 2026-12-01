@@ -45,6 +45,17 @@ kbd,
     font-weight: 600;
 }
 
+/* buttons: semi-bold */
+
+body .back-button,
+body .menu-button,
+body .nav a.subscribe-button,
+body .read-more,
+body .older-posts,
+body .newer-posts {
+    font-weight: 600;
+}
+
 /* inject base button styles, override later */
 
 .back-button {
@@ -780,6 +791,7 @@ body .nav li {
 body .nav li a {
     display: inline-block;
     font-size: 2.5rem;
+    font-weight: 500;
     padding: 0.3em 0;
     overflow: visible;
     white-space: normal;
@@ -801,6 +813,10 @@ body .nav a:active,
 body .nav a:focus {
     color: rgba(255, 255, 255, 1.0);
     background: transparent;
+}
+
+body .nav li.nav-current a {
+    font-weight: 700;
 }
 
 @media only screen and (max-width: 500px) {
