@@ -1,4 +1,4 @@
-{%- assign author = site.data.authors | where: "id", page.author | first -%}
+{%- assign author = site.data.authors[page.author] -%}
 
 {%- assign slug = page.url | split: "/" | last -%}
 {%- assign slugNumber = slug | plus: 0 -%}

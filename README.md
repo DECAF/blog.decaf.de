@@ -87,8 +87,8 @@ However, this is special to Jekyll: __if your code snippet contains curly braces
 
 ### Lazy loading
 
-Images from `content/images/` will be lazy loaded per default. If you want iframes to lazy load as well, just change their `src` to `data-lazy-src`, like
+Images from `content/images/` will be lazy loaded per default (via the native `loading="lazy"` attribute). If you want iframes to lazy load as well, just add `loading="lazy"`, like
 
 ```html
-<iframe data-lazy-src="https://giphy.com/embed/22nMX60cwdx5K" ... ></iframe>
+<iframe loading="lazy" src="https://giphy.com/embed/22nMX60cwdx5K" ... ></iframe>
 ```

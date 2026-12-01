@@ -1,7 +1,7 @@
 {%- if include.author -%}
 
   {%- assign posts = site.posts | where: "author", include.author -%}
-  {%- assign author = site.data.authors | where: "id", include.author | first -%}
+  {%- assign author = site.data.authors[include.author] -%}
 
   <section class="author-profile">
 

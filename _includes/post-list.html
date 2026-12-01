@@ -8,7 +8,7 @@
 
   {%- for post in posts -%}
 
-    {%- assign author = site.data.authors | where: "id", post.author | first -%}
+    {%- assign author = site.data.authors[post.author] -%}
     {%- capture postYear -%}{{ post.date | date: '%Y' }}{%- endcapture -%}
 
     {%- if currentYear != postYear -%}

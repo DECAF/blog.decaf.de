@@ -1,4 +1,4 @@
-- id: ds
+ds:
   name: Dirk
   slug: dirk
   image: /content/dirk.png
@@ -7,7 +7,7 @@
   twitter: schuer
   bio: "COF, F+E. Not sure what this is all about."
 
-- id: aw
+aw:
   name: Andreas
   slug: andreas
   image: /content/andreas.png
@@ -16,7 +16,7 @@
   twitter:
   bio: "JavaScript guy feeding Gremlins all over the place."
 
-- id: su
+su:
   name: Stefan
   slug: stefan
   image: /content/stefan.png

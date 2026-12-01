@@ -2,7 +2,7 @@
 
   {%- for post in include.posts -%}
 
-    {%- assign author = site.data.authors | where: "id", post.author | first -%}
+    {%- assign author = site.data.authors[post.author] -%}
     {%- assign slug = post.url | split: "/" | last -%}
     {%- assign slugNumber = slug | plus: 0 -%}
 
